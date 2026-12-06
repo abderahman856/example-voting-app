@@ -63,3 +63,36 @@ The voting application only accepts one vote per client browser. It does not reg
 This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
 example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
 deal with them in Docker at a basic level.
+
+
+
+## Docker Smoke Test Assessment
+
+### Objective
+Implemented a GitHub Actions workflow to build and smoke-test the Vote application Docker image.
+
+### Implementation
+- Created a GitHub Actions workflow triggered by `pull_request`.
+- Used `ubuntu-24.04` as the runner.
+- Built the existing Dockerfile at `./vote/Dockerfile` using `./vote` as the build context.
+- Started the Docker container and mapped host port `8080` to container port `80`.
+- Used `curl` with a bounded retry loop to verify the application returned HTTP 200.
+- Captured container logs on failure.
+- Added automatic container cleanup using `if: always()`.
+
+### Verification
+- **GitHub Actions result:** Passed (green check).
+- **Branch:** `assessment-ci`
+- **Commit:** `c59aed5`
+- **Workflow:** `.github/workflows/assessment-ci.yml`
+- **Pull request:** https://github.com/abderahman856/example-voting-app/pull/1
+
+### Environment
+- GitHub Actions runner: `ubuntu-24.04`
+- Docker: 28.0.4
+- Application: Vote
+- Container port: `80`
+- Host port: `8080`
+
+### Scope
+The assessment was completed using the existing Vote application Dockerfile. No custom Dockerfile, image publishing, deployment, external infrastructure, or secrets were required.
