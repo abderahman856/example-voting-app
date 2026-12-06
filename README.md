@@ -83,7 +83,6 @@ Implemented a GitHub Actions workflow to build and smoke-test the Vote applicati
 ### Verification
 - **GitHub Actions result:** Passed (green check).
 - **Branch:** `assessment-ci`
-- **Commit:** `c59aed5`
 - **Workflow:** `.github/workflows/assessment-ci.yml`
 - **Pull request:** https://github.com/abderahman856/example-voting-app/pull/1
 
